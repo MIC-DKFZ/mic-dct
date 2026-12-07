@@ -1,0 +1,529 @@
+{
+    "$id": "https://mic-dct.dkfz.de/metadata_profile.json",
+    "title": "MAP – Metadata for Aggregation and Provenance",
+    "version": "1.1",
+    "description": "Use this form to describe dataset reuse, overlap, duplicate handling, and curation steps for a medical imaging dataset or collection.",
+    "type": "object",
+    "properties": {
+      "basic_information": {
+        "type": "object",
+        "title": "Basic information",
+        "description": "Describe the dataset or collection you are publishing.",
+        "properties": {
+          "resource_type": {
+            "type": "string",
+            "title": "What are you describing?",
+            "description": "Choose whether this record describes a single dataset or a collection/release that includes multiple datasets.",
+            "enum": [
+              "dataset",
+              "collection"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Write the official name of the dataset or collection. Example: \"AbdomenAtlas v2\"."
+          },
+          "identifier": {
+            "type": "string",
+            "title": "Identifier",
+            "description": "Provide a persistent identifier, such as a DOI, repository URL, or dataset record ID. Example: \"doi:10.1234/abcd\" or \"https://doi.org/10.1234/abcd\"."
+          },
+          "reuse_status": {
+            "type": "string",
+            "title": "Does this build on other datasets?",
+            "description": "Does this reuse data from other datasets?",
+            "enum": [
+              "reused",
+              "none",
+              "unknown"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "title": "Version",
+            "description": "Write the release or version label if applicable. Example: \"v2\", \"2.0\", or \"2026-03\"."
+          },
+          "license": {
+            "type": "string",
+            "title": "License",
+            "description": "Select the license or terms of use for this dataset or collection.",
+            "enum": [
+              "CC BY 4.0",
+              "CC BY-SA 4.0",
+              "CC BY-NC 4.0",
+              "CC BY-NC-SA 4.0",
+              "CC0 1.0",
+              "MIT",
+              "Apache-2.0",
+              "GNU GPL v3.0",
+              "Open Data Commons Attribution License (ODC-By)",
+              "Open Data Commons Open Database License (ODbL)",
+              "Custom / Other",
+              "Unknown"
+            ]
+          },
+          "license_other": {
+            "x-visible-if": {"field": "license", "equals": "Custom / Other"},
+            "type": "string",
+            "title": "Custom license / terms of use",
+            "description": "Write the exact license name, terms statement, or link."
+          },
+          "composition": {
+            "type": "array",
+            "title": "Composition",
+            "description": "Describe the item counts, imaging modalities, and body regions covered by this dataset or collection. Add one entry per combination, e.g. one entry for \"1 subject, 10 CT studies, Abdomen\" and another for \"1 subject, 10 MR studies, Chest\" if the dataset mixes them.",
+            "items": {
+              "type": "object",
+              "title": "Composition entry",
+              "properties": {
+                "subject_count": {
+                  "type": "integer",
+                  "title": "Number of subjects",
+                  "description": "Optional. Enter the number of subjects (e.g., patients) this entry covers, if known. Example: 1.",
+                  "minimum": 0
+                },
+                "item_count": {
+                  "type": "integer",
+                  "title": "Number of items",
+                  "description": "Enter the number of items this entry covers, if known. Use the unit selected below. Example: 1200.",
+                  "minimum": 0
+                },
+                "item_count_unit": {
+                  "type": "string",
+                  "title": "Item count unit",
+                  "description": "Choose what the item count above refers to. Use \"Number of subjects\" above for a subject-level count; this is for a finer breakdown within those subjects.",
+                  "enum": [
+                    "study",
+                    "series",
+                    "image"
+                  ]
+                },
+                "modality": {
+                  "type": "array",
+                  "title": "Imaging modality",
+                  "description": "Select one or more imaging modalities from the controlled list.",
+                  "items": {
+                    "title": "Modality",
+                    "type": "string",
+                    "enum": [
+                      "CT",
+                      "MR",
+                      "PET",
+                      "PET-CT",
+                      "Ultrasound",
+                      "X-ray",
+                      "Mammography",
+                      "Fluoroscopy",
+                      "Nuclear Medicine",
+                      "Angiography",
+                      "Other"
+                    ]
+                  },
+                  "uniqueItems": true
+                },
+                "modality_other": {
+                  "x-visible-if": {"field": "modality", "includes": "Other"},
+                  "type": "string",
+                  "title": "Other modality",
+                  "description": "Name the imaging modality."
+                },
+                "body_region": {
+                  "type": "array",
+                  "title": "Body region",
+                  "description": "Select one or more body regions from the controlled list.",
+                  "items": {
+                    "title": "Body region",
+                    "type": "string",
+                    "enum": [
+                      "Abdomen",
+                      "Abdomen and Pelvis",
+                      "Pelvis",
+                      "Chest",
+                      "Head",
+                      "Brain",
+                      "Neck",
+                      "Head and Neck",
+                      "Spine",
+                      "Cervical Spine",
+                      "Thoracic Spine",
+                      "Lumbar Spine",
+                      "Breast",
+                      "Heart",
+                      "Lung",
+                      "Liver",
+                      "Kidney",
+                      "Prostate",
+                      "Extremity",
+                      "Upper Extremity",
+                      "Lower Extremity",
+                      "Whole Body",
+                      "Other"
+                    ]
+                  },
+                  "uniqueItems": true
+                },
+                "body_region_other": {
+                  "x-visible-if": {"field": "body_region", "includes": "Other"},
+                  "type": "string",
+                  "title": "Other body region",
+                  "description": "Name the body region."
+                }
+              },
+              "dependentRequired": {
+                "item_count": ["item_count_unit"]
+              }
+            }
+          }
+        },
+        "required": [
+          "title",
+          "reuse_status"
+        ]
+      },
+      "source_datasets": {
+        "type": "array",
+        "title": "Source datasets",
+        "description": "List datasets that were reused, aggregated, filtered, transformed, or used as inputs when creating this dataset or collection.",
+        "items": {
+          "type": "object",
+          "title": "Source dataset",
+          "properties": {
+            "source_name": {
+              "type": "string",
+              "title": "Source dataset name",
+              "description": "Write the name of the reused source dataset. Example: \"LiTS\" or \"FLARE23\"."
+            },
+            "source_identifier": {
+              "type": "string",
+              "title": "Source dataset identifier",
+              "description": "Provide the DOI, URL, or repository record ID for the source dataset."
+            },
+            "reuse_extent": {
+              "type": "string",
+              "title": "Reuse extent",
+              "description": "Describe how much and in what form the source dataset was reused:\n- \"full\": the entire source dataset was reused.\n- \"subset\": a clearly defined selection of items was taken without major modification (e.g., selected subjects or cases).\n- \"partial\": some data was reused, but with filtering, transformation, relabeling, or restructuring.\n- \"unknown\": reuse extent is not known.",
+              "enum": [
+                "full",
+                "partial",
+                "subset",
+                "unknown"
+              ]
+            },
+            "relationship_to_source": {
+              "type": "string",
+              "title": "Relationship to source",
+              "description": "Describe the conceptual relationship between this dataset and the source dataset, independent of how much data was reused. Use this together with \"Reuse extent\": \"Reuse extent\" describes how much and in what form data was reused, while this field describes the type of relationship.",
+              "enum": [
+                "is_subset_of",
+                "is_version_of",
+                "is_derived_from",
+                "is_aggregation_of",
+                "unknown"
+              ]
+            },
+            "notes": {
+              "type": "string",
+              "title": "Notes",
+              "description": "Optional short explanation specific to this source dataset, such as what was reused or changed. Example: \"Only abdominal CT series were reused, and labels were harmonized.\""
+            }
+          },
+          "anyOf": [
+            { "required": ["source_name"] },
+            { "required": ["source_identifier"] }
+          ]
+        }
+      },
+      "duplicate_handling": {
+        "type": "object",
+        "title": "Duplicate handling",
+        "description": "Describe whether duplicate cases or images were checked and removed within this dataset or collection. Use \"Overlap assessment\" to describe known or suspected overlap between specific datasets.",
+        "properties": {
+          "duplicates_removed": {
+            "type": "string",
+            "title": "Were duplicates removed?",
+            "description": "Choose \"yes\" if duplicates were actively checked and removed, \"no\" if not, and \"unknown\" if this is unclear.",
+            "enum": [
+              "yes",
+              "no",
+              "unknown"
+            ]
+          },
+          "duplicate_check_level": {
+            "x-visible-if": {"field": "duplicates_removed", "equals": "yes"},
+            "type": "string",
+            "title": "Duplicate check level",
+            "description": "Choose the level at which duplicates were checked. This does not need to match the item count unit.",
+            "enum": [
+              "subject",
+              "study",
+              "series",
+              "image"
+            ]
+          },
+          "duplicate_method": {
+            "x-visible-if": {"field": "duplicates_removed", "equals": "yes"},
+            "type": "string",
+            "title": "Duplicate detection method",
+            "description": "Briefly describe how duplicates were checked. Example: \"Hash-based matching on DICOM series\" or \"manual review by curator\"."
+          },
+          "duplicate_method_reference": {
+            "x-visible-if": {"field": "duplicates_removed", "equals": "yes"},
+            "type": "string",
+            "title": "Method reference",
+            "description": "Optional link, paper citation, code repository, or documentation for the duplicate detection method."
+          }
+        },
+        "required": [
+          "duplicates_removed"
+        ]
+      },
+      "overlap_assessment": {
+        "type": "array",
+        "title": "Overlap assessment",
+        "description": "Use this section to describe known or suspected overlap between specific datasets, whether or not duplicates were removed.",
+        "items": {
+          "type": "object",
+          "title": "Overlap statement",
+          "properties": {
+            "between_datasets": {
+              "type": "array",
+              "title": "Datasets involved",
+              "description": "List the names or identifiers of the datasets that may overlap. Include at least two datasets.",
+              "items": {
+                "title": "Dataset",
+                "type": "string"
+              },
+              "minItems": 2
+            },
+            "overlap_level": {
+              "type": "string",
+              "title": "Overlap level",
+              "description": "Choose the level at which overlap was assessed or suspected. This may differ from the duplicate check level or item count unit.",
+              "enum": [
+                "subject",
+                "study",
+                "series",
+                "image"
+              ]
+            },
+            "overlap_result": {
+              "type": "string",
+              "title": "Overlap result",
+              "description": "Choose the outcome of the overlap assessment.",
+              "enum": [
+                "none",
+                "suspected",
+                "confirmed",
+                "unknown"
+              ]
+            },
+            "method": {
+              "type": "string",
+              "title": "How was overlap checked?",
+              "description": "Optional short description of the method used to assess overlap. Example: \"Compared patient IDs where available\" or \"visual/manual check\"."
+            }
+          },
+          "required": [
+            "between_datasets",
+            "overlap_result"
+          ]
+        }
+      },
+      "processing_steps": {
+        "type": "array",
+        "title": "Processing steps",
+        "description": "Describe the main steps used to create this dataset or collection. Use this section for workflow details and \"Duplicate handling\" for the summary of whether duplicates were checked or removed.",
+        "items": {
+          "type": "object",
+          "title": "Processing step",
+          "properties": {
+            "step_label": {
+              "type": "string",
+              "title": "Step label",
+              "description": "Write a short name for the step. Example: \"Deduplication\", \"Label harmonization\", or \"Subset selection\"."
+            },
+            "step_type": {
+              "type": "string",
+              "title": "Step type",
+              "description": "Choose the category that best describes this step.",
+              "enum": [
+                "filtering",
+                "normalization",
+                "aggregation",
+                "conversion",
+                "annotation",
+                "other"
+              ]
+            },
+            "description": {
+              "type": "string",
+              "title": "What was done?",
+              "description": "Briefly explain the action performed in this step. Example: \"Merged reused datasets and removed duplicate series.\""
+            },
+            "tool_used": {
+              "type": "string",
+              "title": "Tool / script / pipeline used",
+              "description": "Write the software, script, workflow, or pipeline used. Example: \"Python + pydicom\", \"MONAI pipeline\", or \"custom Bash script\"."
+            },
+            "date": {
+              "type": "string",
+              "title": "Date",
+              "description": "Enter the date when this step was performed, if known, in the format YYYY-MM-DD.",
+              "format": "date"
+            },
+            "purpose": {
+              "type": "string",
+              "title": "Purpose",
+              "description": "Choose the intended purpose of this step in the context of the dataset or collection.",
+              "enum": [
+                "benchmark",
+                "training",
+                "validation",
+                "challenge",
+                "other"
+              ]
+            },
+            "input_datasets": {
+              "type": "array",
+              "title": "Input datasets",
+              "description": "List the dataset names or identifiers used as inputs for this step.",
+              "items": {
+                "title": "Input dataset",
+                "type": "string"
+              }
+            },
+            "output_datasets": {
+              "type": "array",
+              "title": "Output datasets",
+              "description": "List the dataset names or identifiers produced by this step.",
+              "items": {
+                "title": "Output dataset",
+                "type": "string"
+              }
+            }
+          },
+          "anyOf": [
+            { "required": ["step_label"] },
+            { "required": ["description"] }
+          ]
+        }
+      },
+      "contributors": {
+        "type": "array",
+        "title": "Contributors",
+        "description": "List people, organizations, or software/pipelines that contributed to creating, curating, managing, hosting, or publishing the dataset or collection. This section follows a lightweight DataCite-aligned structure.",
+        "items": {
+          "type": "object",
+          "title": "Contributor",
+          "properties": {
+            "contributor_name": {
+              "type": "string",
+              "title": "Contributor name",
+              "description": "Write the full name of the person, organization, team, or software/pipeline that contributed to the dataset."
+            },
+            "name_type": {
+              "type": "string",
+              "title": "Name type",
+              "description": "Choose whether the contributor is a person, an organization, or software/pipeline.",
+              "enum": [
+                "Personal",
+                "Organizational",
+                "Software"
+              ]
+            },
+            "name_identifier": {
+              "type": "string",
+              "title": "Name identifier",
+              "description": "Optional persistent identifier for the contributor, such as an ORCID for a person, ROR for an organization, or repository URL for software."
+            },
+            "name_identifier_scheme": {
+              "type": "string",
+              "title": "Identifier scheme",
+              "description": "Choose the identifier scheme used.",
+              "enum": [
+                "ORCID",
+                "ROR",
+                "ISNI",
+                "GRID",
+                "GitHub",
+                "URL",
+                "Other"
+              ]
+            },
+            "affiliation": {
+              "type": "string",
+              "title": "Affiliation",
+              "description": "Optional institutional affiliation of the contributor."
+            },
+            "contributor_type": {
+              "type": "string",
+              "title": "Contributor type",
+              "description": "Choose the DataCite-aligned contributor role.",
+              "enum": [
+                "ContactPerson",
+                "DataCollector",
+                "DataCurator",
+                "DataManager",
+                "Distributor",
+                "Editor",
+                "HostingInstitution",
+                "Producer",
+                "ProjectLeader",
+                "ProjectManager",
+                "ProjectMember",
+                "RegistrationAgency",
+                "RegistrationAuthority",
+                "RelatedPerson",
+                "Researcher",
+                "ResearchGroup",
+                "RightsHolder",
+                "Software",
+                "Sponsor",
+                "Supervisor",
+                "WorkPackageLeader",
+                "Other"
+              ]
+            },
+            "contribution_description": {
+              "type": "string",
+              "title": "Contribution description",
+              "description": "Optional short explanation of what this contributor did."
+            }
+          },
+          "required": [
+            "contributor_name"
+          ],
+          "dependentRequired": {
+            "name_identifier": ["name_identifier_scheme"],
+            "name_identifier_scheme": ["name_identifier"]
+          }
+        }
+      },
+      "additional_notes": {
+        "type": "string",
+        "title": "Additional notes",
+        "description": "Optional notes about the whole dataset or collection, such as general uncertainty, unavailable metadata, or caveats that do not belong to one specific source dataset."
+      }
+    },
+    "required": [
+      "basic_information",
+      "duplicate_handling"
+    ],
+    "allOf": [
+      {
+        "if": {
+          "properties": { "basic_information": { "properties": { "reuse_status": { "const": "reused" } }, "required": ["reuse_status"] } },
+          "required": ["basic_information"]
+        },
+        "then": { "required": ["source_datasets"], "properties": { "source_datasets": { "minItems": 1 } } }
+      },
+      {
+        "if": {
+          "properties": { "basic_information": { "properties": { "reuse_status": { "const": "none" } }, "required": ["reuse_status"] } },
+          "required": ["basic_information"]
+        },
+        "then": { "properties": { "source_datasets": { "maxItems": 0 } } }
+      }
+    ]
+}

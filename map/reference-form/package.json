@@ -1,0 +1,23 @@
+{
+  "name": "map-reference-form",
+  "private": true,
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "Standalone reference implementation of a form for the MAP (Metadata for Aggregation and Provenance) JSON Schema. Renders any schema following the same conventions (x-visible-if, repeatable array entries) without hardcoding its fields.",
+  "type": "module",
+  "scripts": {
+    "copy-schema": "node copy-schema.js",
+    "predev": "npm run copy-schema",
+    "prebuild": "npm run copy-schema",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.2",
+    "vite": "^7.3.1"
+  }
+}

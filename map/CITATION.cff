@@ -1,0 +1,116 @@
+cff-version: 1.2.0
+message: >-
+  If you use MAP (the schema or the tool), please cite the paper listed under
+  preferred-citation. MAP is introduced in Section 4 of that paper, available
+  on arXiv.
+title: "MAP: Metadata for Aggregation and Provenance"
+abstract: >-
+  A short, self-reported JSON profile that makes a dataset's reuse, overlaps,
+  and duplicate handling explicit and comparable across medical imaging
+  repositories.
+keywords:
+  - provenance
+  - metadata
+  - medical imaging
+  - dataset collections
+  - duplicate detection
+  - JSON Schema
+  - FAIR
+type: software
+authors:
+  - given-names: Hamideh
+    family-names: Haghiri
+    orcid: "https://orcid.org/0009-0006-7308-4235"
+    affiliation: "Division of Medical Image Computing, German Cancer Research Center (DKFZ), Heidelberg, Germany"
+  - given-names: Elisa
+    family-names: Stegmeier
+    website: "https://scholar.google.com/citations?user=DCVW-JYAAAAJ"
+    affiliation: "Division of Medical Image Computing, German Cancer Research Center (DKFZ), Heidelberg, Germany"
+license: Apache-2.0
+version: "1.1"
+date-released: "2026-12-04"
+repository-code: "https://codebase.helmholtz.cloud/hmc/hmc-hub-health/imaging-dataset-provenance-schema"
+url: "https://mic-dct.dkfz.de/metadata"
+preferred-citation:
+  type: conference-paper
+  status: in-press
+  doi: 10.48550/arXiv.2611.10144
+  title: "Dataset Collections: Challenges of Large-Scale Data Aggregation in 3D Medical Image Datasets"
+  year: 2026
+  conference:
+    name: "40th Conference on Neural Information Processing Systems (NeurIPS 2026), Track on Evaluations and Datasets"
+  url: "https://arxiv.org/abs/2611.10144"
+  identifiers:
+    - type: other
+      value: "arXiv:2611.10144"
+      description: "arXiv preprint"
+  notes: >-
+    Yannick Kirchhoff, Saikat Roy, Elisa Stegmeier, and Hamideh Haghiri
+    contributed equally to this work.
+  authors:
+    - given-names: Yannick
+      family-names: Kirchhoff
+    - given-names: Saikat
+      family-names: Roy
+    - given-names: Elisa
+      family-names: Stegmeier
+    - given-names: Hamideh
+      family-names: Haghiri
+    - given-names: Constantin
+      family-names: Ulrich
+    - given-names: Maximilian Rouven
+      family-names: Rokuss
+    - given-names: Tassilo
+      family-names: Wald
+    - given-names: Karol
+      family-names: Gotkowski
+    - given-names: Benjamin
+      family-names: Hamm
+    - given-names: Raphael
+      family-names: Stock
+    - given-names: Nico
+      family-names: Disch
+    - given-names: Michael
+      family-names: Baumgartner
+    - given-names: Dimitrios
+      family-names: Bounias
+    - given-names: Anand
+      family-names: Deshpande
+    - given-names: Stefan
+      family-names: Dinkelacker
+    - given-names: Stefan
+      family-names: Dvoretskii
+    - given-names: Katharina
+      family-names: Eckstein
+    - given-names: Selen
+      family-names: Erkan
+    - given-names: Jessica
+      family-names: Kächele
+    - given-names: Kim-Celine
+      family-names: Kahl
+    - given-names: Balint
+      family-names: Kovacs
+    - given-names: Lucas
+      family-names: Kulla
+    - given-names: Moritz
+      family-names: Langenberg
+    - given-names: Philipp
+      family-names: Schader
+    - given-names: Stephen
+      family-names: Schaumann
+    - given-names: Dasha
+      family-names: Trofimova
+    - given-names: Shuhan
+      family-names: Xiao
+    - given-names: Sebastian
+      family-names: Ziegler
+    - given-names: David
+      family-names: Zimmerer
+    - given-names: Marco
+      family-names: Nolden
+    - given-names: Fabian
+      family-names: Isensee
+    - given-names: Klaus
+      family-names: Maier-Hein
+    - given-names: Ralf
+      family-names: Floca

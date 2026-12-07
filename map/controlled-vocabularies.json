@@ -1,0 +1,358 @@
+{
+  "metadata": {
+    "title": "Controlled vocabularies for imaging dataset reuse metadata",
+    "version": "0.3.0",
+    "description": "Controlled lists for modality and body_region, intended for user-facing selection in MAP (Metadata for Aggregation and Provenance). Each term also carries an explicit crosswalk to RadLex (radlex_rid) and DICOM (dicom_code, under the DCM scheme for modality / SCT = SNOMED CT for body_region, per DICOM PS3.16 CID 29 and CID 4031), so the simple labels shown to users can be mapped back onto those heavier standards for interoperability and future harmonization. A null radlex_rid or dicom_code, always paired with a mapping_note, means no clean equivalent was found in that standard, not an oversight — see the note for why.",
+    "sources": [
+      {
+        "name": "DICOM PS3.16 CID 29 (Acquisition Modality)",
+        "scope": "modality dicom_code values",
+        "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part16/sect_CID_29.html"
+      },
+      {
+        "name": "DICOM PS3.16 CID 4031 (Common Anatomic Region)",
+        "scope": "body_region dicom_code values (SNOMED CT)",
+        "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part16/sect_CID_4031.html"
+      },
+      {
+        "name": "RSNA RadLex Playbook",
+        "scope": "modality and body_region radlex_rid values",
+        "note": "Verified via the HeTOP terminology portal (hetop.eu), a RadLex/UMLS mirror, since RadLex's own browser blocks automated access."
+      }
+    ]
+  },
+  "modality": [
+    {
+      "id": "mod_ct",
+      "label": "CT",
+      "definition": "Computed Tomography",
+      "radlex_rid": "RID10321",
+      "dicom_scheme": "DCM",
+      "dicom_code": "CT",
+      "status": "active"
+    },
+    {
+      "id": "mod_mr",
+      "label": "MR",
+      "definition": "Magnetic Resonance Imaging",
+      "radlex_rid": "RID10312",
+      "dicom_scheme": "DCM",
+      "dicom_code": "MR",
+      "status": "active"
+    },
+    {
+      "id": "mod_pet",
+      "label": "PET",
+      "definition": "Positron Emission Tomography",
+      "radlex_rid": "RID10337",
+      "dicom_scheme": "DCM",
+      "dicom_code": "PT",
+      "mapping_note": "DICOM's defined term for this modality is \"PT\", not \"PET\".",
+      "status": "active"
+    },
+    {
+      "id": "mod_pet_ct",
+      "label": "PET-CT",
+      "definition": "Hybrid PET and CT",
+      "radlex_rid": "RID10341",
+      "dicom_scheme": null,
+      "dicom_code": null,
+      "mapping_note": "DICOM has no single combined code for a hybrid PET/CT acquisition; it is stored as two separate series, one tagged CT and one tagged PT.",
+      "status": "active"
+    },
+    {
+      "id": "mod_us",
+      "label": "Ultrasound",
+      "definition": "Ultrasound imaging",
+      "radlex_rid": "RID10326",
+      "dicom_scheme": "DCM",
+      "dicom_code": "US",
+      "status": "active"
+    },
+    {
+      "id": "mod_xr",
+      "label": "X-ray",
+      "definition": "Projection radiography",
+      "radlex_rid": "RID10345",
+      "radlex_label": "projection radiography",
+      "dicom_scheme": null,
+      "dicom_code": null,
+      "mapping_note": "DICOM has no single generic code; it splits this into CR (Computed Radiography) and DX (Digital Radiography). RadLex's preferred label is \"projection radiography\", with \"x-ray\"/\"XR\" listed as synonyms.",
+      "status": "active"
+    },
+    {
+      "id": "mod_mg",
+      "label": "Mammography",
+      "definition": "Breast X-ray imaging",
+      "radlex_rid": "RID10357",
+      "dicom_scheme": "DCM",
+      "dicom_code": "MG",
+      "status": "active"
+    },
+    {
+      "id": "mod_rf",
+      "label": "Fluoroscopy",
+      "definition": "Real-time X-ray imaging",
+      "radlex_rid": "RID10361",
+      "dicom_scheme": "DCM",
+      "dicom_code": "RF",
+      "mapping_note": "DICOM's defined term is \"RF\" (Radiofluoroscopy).",
+      "status": "active"
+    },
+    {
+      "id": "mod_nm",
+      "label": "Nuclear Medicine",
+      "definition": "Nuclear medicine imaging excluding PET",
+      "radlex_rid": "RID10330",
+      "dicom_scheme": "DCM",
+      "dicom_code": "NM",
+      "status": "active"
+    },
+    {
+      "id": "mod_xa",
+      "label": "Angiography",
+      "definition": "X-ray angiographic imaging",
+      "radlex_rid": null,
+      "dicom_scheme": "DCM",
+      "dicom_code": "XA",
+      "mapping_note": "No RadLex concept found for \"Angiography\" as a modality (verified: searching RadLex content for this term returns zero RadLex results). DICOM's defined term is \"XA\" (X-Ray Angiography).",
+      "status": "active"
+    },
+    {
+      "id": "mod_other",
+      "label": "Other",
+      "definition": "Modality not listed",
+      "radlex_rid": null,
+      "dicom_scheme": null,
+      "dicom_code": null,
+      "mapping_note": "Deliberate free-text escape hatch; not mapped to an external code by design.",
+      "status": "active"
+    }
+  ],
+  "body_region": [
+    {
+      "id": "br_abdomen",
+      "label": "Abdomen",
+      "definition": "The abdominal cavity and its organs, excluding the pelvis.",
+      "radlex_rid": "RID56",
+      "dicom_scheme": "SCT",
+      "dicom_code": "818981001",
+      "status": "active"
+    },
+    {
+      "id": "br_abdomen_pelvis",
+      "label": "Abdomen and Pelvis",
+      "definition": "Combined abdominal and pelvic region.",
+      "radlex_rid": "RID56",
+      "dicom_scheme": "SCT",
+      "dicom_code": "818982008",
+      "mapping_note": "DICOM has a distinct combined code (818982008). RadLex has no separate concept for this combination; its \"Abdomen\" concept (RID56) lists \"abdominopelvic region\"/\"abdominopelvis\" as synonyms, so the same RID is reused here rather than left unmapped.",
+      "status": "active"
+    },
+    {
+      "id": "br_pelvis",
+      "label": "Pelvis",
+      "definition": "The pelvic cavity and its organs.",
+      "radlex_rid": "RID2507",
+      "dicom_scheme": "SCT",
+      "dicom_code": "816092008",
+      "status": "active"
+    },
+    {
+      "id": "br_chest",
+      "label": "Chest",
+      "definition": "The thoracic cavity, including the lungs and mediastinum.",
+      "radlex_rid": "RID1243",
+      "radlex_label": "Thorax",
+      "dicom_scheme": "SCT",
+      "dicom_code": "816094009",
+      "mapping_note": "RadLex's preferred label is \"Thorax\"; \"chest\" is listed as a RadLex synonym.",
+      "status": "active"
+    },
+    {
+      "id": "br_head",
+      "label": "Head",
+      "definition": "The skull and its contents, excluding the neck.",
+      "radlex_rid": "RID9080",
+      "dicom_scheme": "SCT",
+      "dicom_code": "69536005",
+      "status": "active"
+    },
+    {
+      "id": "br_brain",
+      "label": "Brain",
+      "definition": "The brain specifically, a subset of the head region.",
+      "radlex_rid": "RID6434",
+      "dicom_scheme": null,
+      "dicom_code": null,
+      "mapping_note": "Not a separate entry in DICOM CID 4031 (only broader regions like \"Head\" are listed).",
+      "status": "active"
+    },
+    {
+      "id": "br_neck",
+      "label": "Neck",
+      "definition": "The cervical soft-tissue region between the head and the chest.",
+      "radlex_rid": "RID7488",
+      "dicom_scheme": "SCT",
+      "dicom_code": "45048000",
+      "status": "active"
+    },
+    {
+      "id": "br_head_neck",
+      "label": "Head and Neck",
+      "definition": "Combined head and neck region.",
+      "radlex_rid": null,
+      "dicom_scheme": "SCT",
+      "dicom_code": "774007",
+      "mapping_note": "No RadLex concept found for this combined region (verified: zero RadLex results). DICOM has a distinct code for it.",
+      "status": "active"
+    },
+    {
+      "id": "br_spine",
+      "label": "Spine",
+      "definition": "The vertebral column as a whole, segment unspecified.",
+      "radlex_rid": "RID7741",
+      "dicom_scheme": "SCT",
+      "dicom_code": "421060004",
+      "status": "active"
+    },
+    {
+      "id": "br_cervical_spine",
+      "label": "Cervical Spine",
+      "definition": "The cervical (neck) segment of the vertebral column.",
+      "radlex_rid": "RID34571",
+      "radlex_label": "cervical vertebral column",
+      "dicom_scheme": "SCT",
+      "dicom_code": "122494005",
+      "status": "active"
+    },
+    {
+      "id": "br_thoracic_spine",
+      "label": "Thoracic Spine",
+      "definition": "The thoracic (mid-back) segment of the vertebral column.",
+      "radlex_rid": "RID28677",
+      "radlex_label": "thoracic spine region",
+      "dicom_scheme": "SCT",
+      "dicom_code": "122495006",
+      "status": "active"
+    },
+    {
+      "id": "br_lumbar_spine",
+      "label": "Lumbar Spine",
+      "definition": "The lumbar (lower back) segment of the vertebral column.",
+      "radlex_rid": "RID34573",
+      "radlex_label": "lumbar vertebral column",
+      "dicom_scheme": "SCT",
+      "dicom_code": "122496007",
+      "status": "active"
+    },
+    {
+      "id": "br_breast",
+      "label": "Breast",
+      "definition": "Breast tissue, typically imaged for screening or diagnosis.",
+      "radlex_rid": "RID28749",
+      "dicom_scheme": "SCT",
+      "dicom_code": "76752008",
+      "status": "active"
+    },
+    {
+      "id": "br_heart",
+      "label": "Heart",
+      "definition": "The heart and immediate cardiac structures.",
+      "radlex_rid": "RID1385",
+      "dicom_scheme": "SCT",
+      "dicom_code": "80891009",
+      "status": "active"
+    },
+    {
+      "id": "br_lung",
+      "label": "Lung",
+      "definition": "Lung parenchyma specifically, as distinct from the broader chest region.",
+      "radlex_rid": "RID1301",
+      "dicom_scheme": null,
+      "dicom_code": null,
+      "mapping_note": "Not a separate entry in DICOM CID 4031 (only \"Apex of Lung\" is listed, which is not equivalent to the whole lung).",
+      "status": "active"
+    },
+    {
+      "id": "br_liver",
+      "label": "Liver",
+      "definition": "The liver specifically, as distinct from the broader abdomen region.",
+      "radlex_rid": "RID58",
+      "dicom_scheme": null,
+      "dicom_code": null,
+      "mapping_note": "Not a separate entry in DICOM CID 4031 (only the compound \"Liver and biliary structure\" is listed).",
+      "status": "active"
+    },
+    {
+      "id": "br_kidney",
+      "label": "Kidney",
+      "definition": "The kidney(s) specifically, as distinct from the broader abdomen region.",
+      "radlex_rid": "RID205",
+      "dicom_scheme": null,
+      "dicom_code": null,
+      "mapping_note": "Not a separate entry in DICOM CID 4031.",
+      "status": "active"
+    },
+    {
+      "id": "br_prostate",
+      "label": "Prostate",
+      "definition": "The prostate gland.",
+      "radlex_rid": "RID343",
+      "dicom_scheme": "SCT",
+      "dicom_code": "41216001",
+      "status": "active"
+    },
+    {
+      "id": "br_extremity",
+      "label": "Extremity",
+      "definition": "A limb, laterality/side unspecified as upper or lower.",
+      "radlex_rid": "RID13202",
+      "radlex_label": "limb of body",
+      "dicom_scheme": "SCT",
+      "dicom_code": "66019005",
+      "mapping_note": "RadLex's preferred label is \"limb of body\"; \"extremity\" is listed as a RadLex synonym.",
+      "status": "active"
+    },
+    {
+      "id": "br_upper_extremity",
+      "label": "Upper Extremity",
+      "definition": "An arm, from shoulder to hand.",
+      "radlex_rid": "RID1850",
+      "dicom_scheme": "SCT",
+      "dicom_code": "53120007",
+      "mapping_note": "DICOM's code meaning is \"Upper limb\", not \"Upper Extremity\" (same concept).",
+      "status": "active"
+    },
+    {
+      "id": "br_lower_extremity",
+      "label": "Lower Extremity",
+      "definition": "A leg, from hip to foot.",
+      "radlex_rid": "RID2638",
+      "dicom_scheme": "SCT",
+      "dicom_code": "61685007",
+      "mapping_note": "DICOM's code meaning is \"Lower limb\", not \"Lower Extremity\" (same concept).",
+      "status": "active"
+    },
+    {
+      "id": "br_whole_body",
+      "label": "Whole Body",
+      "definition": "The entire body, covering all regions in a single acquisition.",
+      "radlex_rid": "RID39569",
+      "dicom_scheme": "SCT",
+      "dicom_code": "38266002",
+      "mapping_note": "DICOM's code meaning is \"Entire body\", not \"Whole Body\" (same concept).",
+      "status": "active"
+    },
+    {
+      "id": "br_other",
+      "label": "Other",
+      "definition": "Body region not listed here; see the form's free-text field.",
+      "radlex_rid": null,
+      "dicom_scheme": null,
+      "dicom_code": null,
+      "mapping_note": "Deliberate free-text escape hatch; not mapped to an external code by design.",
+      "status": "active"
+    }
+  ]
+}

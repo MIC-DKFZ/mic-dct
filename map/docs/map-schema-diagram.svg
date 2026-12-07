@@ -1,0 +1,284 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3790 2442" width="3790" height="2442" font-family="Helvetica, Arial, sans-serif">
+<defs>
+<clipPath id="c_basic_information"><rect x="70" y="262" width="740" height="508" rx="22"/></clipPath>
+<clipPath id="c_composition"><rect x="1040" y="262" width="740" height="508" rx="22"/></clipPath>
+<clipPath id="c_contributors"><rect x="2010" y="262" width="740" height="508" rx="22"/></clipPath>
+<clipPath id="c_additional_notes"><rect x="2980" y="586" width="740" height="184" rx="22"/></clipPath>
+<clipPath id="c_processing_steps"><rect x="70" y="1180" width="740" height="562" rx="22"/></clipPath>
+<clipPath id="c_source_datasets"><rect x="1040" y="1180" width="740" height="400" rx="22"/></clipPath>
+<clipPath id="c_overlap_assessment"><rect x="2010" y="1180" width="740" height="346" rx="22"/></clipPath>
+<clipPath id="c_duplicate_handling"><rect x="2980" y="1180" width="740" height="346" rx="22"/></clipPath>
+<marker id="arr" viewBox="0 0 12 12" refX="10" refY="6" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 z" fill="#14213D"/></marker>
+<marker id="arrG" viewBox="0 0 12 12" refX="10" refY="6" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 z" fill="#E0A800"/></marker>
+</defs>
+<rect width="3790" height="2442" fill="#FFFFFF"/>
+<text x="70" y="95" font-size="62" font-weight="700" fill="#002864">MAP schema: components and how they relate</text>
+<text x="70" y="150" font-size="34" fill="#5B6678">Metadata for Aggregation and Provenance, v1.1. One JSON profile describes one dataset or collection release. Generated from map-schema.json.</text>
+<rect x="70" y="860" width="3650" height="150" rx="28" fill="#002864"/>
+<text x="1895.0" y="926" text-anchor="middle" font-size="54" font-weight="700" fill="#FFFFFF">MAP profile</text>
+<text x="1895.0" y="976" text-anchor="middle" font-size="31" fill="#CDEEFB">root JSON object · 7 sections · required: title, reuse_status, duplicates_removed</text>
+<line x1="440.0" y1="770" x2="440.0" y2="860" stroke="#002864" stroke-width="6"/>
+<line x1="2380.0" y1="770" x2="2380.0" y2="860" stroke="#002864" stroke-width="6"/>
+<line x1="3350.0" y1="770" x2="3350.0" y2="860" stroke="#002864" stroke-width="6"/>
+<line x1="440.0" y1="1010" x2="440.0" y2="1180" stroke="#002864" stroke-width="6"/>
+<line x1="1410.0" y1="1010" x2="1410.0" y2="1180" stroke="#002864" stroke-width="6"/>
+<line x1="2380.0" y1="1010" x2="2380.0" y2="1180" stroke="#002864" stroke-width="6"/>
+<line x1="3350.0" y1="1010" x2="3350.0" y2="1180" stroke="#002864" stroke-width="6"/>
+<circle cx="440.0" cy="860" r="12" fill="#FFFFFF" stroke="#002864" stroke-width="6"/>
+<circle cx="2380.0" cy="860" r="12" fill="#FFFFFF" stroke="#002864" stroke-width="6"/>
+<circle cx="3350.0" cy="860" r="12" fill="#FFFFFF" stroke="#002864" stroke-width="6"/>
+<circle cx="440.0" cy="1010" r="12" fill="#FFFFFF" stroke="#002864" stroke-width="6"/>
+<circle cx="1410.0" cy="1010" r="12" fill="#FFFFFF" stroke="#002864" stroke-width="6"/>
+<circle cx="2380.0" cy="1010" r="12" fill="#FFFFFF" stroke="#002864" stroke-width="6"/>
+<circle cx="3350.0" cy="1010" r="12" fill="#FFFFFF" stroke="#002864" stroke-width="6"/>
+<g clip-path="url(#c_basic_information)">
+<rect x="70" y="262" width="740" height="508" fill="#E8F0FB"/>
+<rect x="70" y="262" width="740" height="104" fill="#1F5FBF"/>
+<rect x="70" y="420" width="740" height="54" fill="#FFFFFF" fill-opacity="0.55"/>
+<rect x="70" y="528" width="740" height="54" fill="#FFFFFF" fill-opacity="0.55"/>
+<rect x="70" y="636" width="740" height="54" fill="#FFFFFF" fill-opacity="0.55"/>
+</g>
+<rect x="70" y="262" width="740" height="508" rx="22" fill="none" stroke="#1F5FBF" stroke-width="5"/>
+<text x="98" y="312" font-size="40" font-weight="700" fill="#FFFFFF">basic_information</text>
+<text x="98" y="350" font-size="25" fill="#FFFFFF" fill-opacity="0.92">object · 1 per profile</text>
+<rect x="578" y="286" width="206" height="46" rx="23" fill="#FFD228"/>
+<text x="681" y="318" text-anchor="middle" font-size="25" font-weight="700" fill="#002864">REQUIRED</text>
+<text x="132" y="402.0" font-size="28"  fill="#14213D">resource_type</text>
+<text x="786" y="401.0" text-anchor="end" font-size="23" fill="#5B6678">enum: dataset | collection</text>
+<circle cx="102" cy="447.0" r="9" fill="#002864"/>
+<text x="132" y="456.0" font-size="28" font-weight="700" fill="#14213D">title</text>
+<text x="786" y="455.0" text-anchor="end" font-size="23" fill="#5B6678">string</text>
+<text x="132" y="510.0" font-size="28"  fill="#14213D">identifier</text>
+<text x="786" y="509.0" text-anchor="end" font-size="23" fill="#5B6678">string</text>
+<circle cx="102" cy="555.0" r="9" fill="#002864"/>
+<text x="132" y="564.0" font-size="28" font-weight="700" fill="#14213D">reuse_status</text>
+<text x="786" y="563.0" text-anchor="end" font-size="23" fill="#5B6678">enum · 3 values</text>
+<text x="132" y="618.0" font-size="28"  fill="#14213D">version</text>
+<text x="786" y="617.0" text-anchor="end" font-size="23" fill="#5B6678">string</text>
+<text x="132" y="672.0" font-size="28"  fill="#14213D">license</text>
+<text x="786" y="671.0" text-anchor="end" font-size="23" fill="#5B6678">enum · 12 values</text>
+<path d="M94 703.0 v14 h14" fill="none" stroke="#5B6678" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="132" y="726.0" font-size="28"  fill="#14213D">license_other</text>
+<text x="786" y="725.0" text-anchor="end" font-size="23" fill="#5B6678">string</text>
+<g clip-path="url(#c_composition)">
+<rect x="1040" y="262" width="740" height="508" fill="#E8F0FB"/>
+<rect x="1040" y="262" width="740" height="104" fill="#1F5FBF"/>
+<rect x="1040" y="420" width="740" height="54" fill="#FFFFFF" fill-opacity="0.55"/>
+<rect x="1040" y="528" width="740" height="54" fill="#FFFFFF" fill-opacity="0.55"/>
+<rect x="1040" y="636" width="740" height="54" fill="#FFFFFF" fill-opacity="0.55"/>
+</g>
+<rect x="1040" y="262" width="740" height="508" rx="22" fill="none" stroke="#1F5FBF" stroke-width="5"/>
+<text x="1068" y="312" font-size="40" font-weight="700" fill="#FFFFFF">composition</text>
+<text x="1068" y="350" font-size="25" fill="#FFFFFF" fill-opacity="0.92">array · 0..N entries</text>
+<text x="1102" y="402.0" font-size="28"  fill="#14213D">subject_count</text>
+<text x="1756" y="401.0" text-anchor="end" font-size="23" fill="#5B6678">integer</text>
+<text x="1102" y="456.0" font-size="28"  fill="#14213D">item_count</text>
+<text x="1756" y="455.0" text-anchor="end" font-size="23" fill="#5B6678">integer</text>
+<text x="1102" y="510.0" font-size="28"  fill="#14213D">item_count_unit</text>
+<text x="1756" y="509.0" text-anchor="end" font-size="23" fill="#5B6678">enum · 3 values</text>
+<text x="1102" y="564.0" font-size="28"  fill="#14213D">modality</text>
+<text x="1756" y="563.0" text-anchor="end" font-size="23" fill="#5B6678">enum[] · 11 values</text>
+<path d="M1064 595.0 v14 h14" fill="none" stroke="#5B6678" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1102" y="618.0" font-size="28"  fill="#14213D">modality_other</text>
+<text x="1756" y="617.0" text-anchor="end" font-size="23" fill="#5B6678">string</text>
+<text x="1102" y="672.0" font-size="28"  fill="#14213D">body_region</text>
+<text x="1756" y="671.0" text-anchor="end" font-size="23" fill="#5B6678">enum[] · 23 values</text>
+<path d="M1064 703.0 v14 h14" fill="none" stroke="#5B6678" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1102" y="726.0" font-size="28"  fill="#14213D">body_region_other</text>
+<text x="1756" y="725.0" text-anchor="end" font-size="23" fill="#5B6678">string</text>
+<g clip-path="url(#c_contributors)">
+<rect x="2010" y="262" width="740" height="508" fill="#EFE9F8"/>
+<rect x="2010" y="262" width="740" height="104" fill="#6B4FA3"/>
+<rect x="2010" y="420" width="740" height="54" fill="#FFFFFF" fill-opacity="0.55"/>
+<rect x="2010" y="528" width="740" height="54" fill="#FFFFFF" fill-opacity="0.55"/>
+<rect x="2010" y="636" width="740" height="54" fill="#FFFFFF" fill-opacity="0.55"/>
+</g>
+<rect x="2010" y="262" width="740" height="508" rx="22" fill="none" stroke="#6B4FA3" stroke-width="5"/>
+<text x="2038" y="312" font-size="40" font-weight="700" fill="#FFFFFF">contributors</text>
+<text x="2038" y="350" font-size="25" fill="#FFFFFF" fill-opacity="0.92">array · 0..N entries</text>
+<circle cx="2042" cy="393.0" r="9" fill="#002864"/>
+<text x="2072" y="402.0" font-size="28" font-weight="700" fill="#14213D">contributor_name</text>
+<text x="2726" y="401.0" text-anchor="end" font-size="23" fill="#5B6678">string</text>
+<text x="2072" y="456.0" font-size="28"  fill="#14213D">name_type</text>
+<text x="2726" y="455.0" text-anchor="end" font-size="23" fill="#5B6678">enum · 3 values</text>
+<text x="2072" y="510.0" font-size="28"  fill="#14213D">name_identifier</text>
+<text x="2726" y="509.0" text-anchor="end" font-size="23" fill="#5B6678">string</text>
+<text x="2072" y="564.0" font-size="28"  fill="#14213D">name_identifier_scheme</text>
+<text x="2726" y="563.0" text-anchor="end" font-size="23" fill="#5B6678">enum · 7 values</text>
+<text x="2072" y="618.0" font-size="28"  fill="#14213D">affiliation</text>
+<text x="2726" y="617.0" text-anchor="end" font-size="23" fill="#5B6678">string</text>
+<text x="2072" y="672.0" font-size="28"  fill="#14213D">contributor_type</text>
+<text x="2726" y="671.0" text-anchor="end" font-size="23" fill="#5B6678">enum · 22 values</text>
+<text x="2072" y="726.0" font-size="28"  fill="#14213D">contribution_description</text>
+<text x="2726" y="725.0" text-anchor="end" font-size="23" fill="#5B6678">string</text>
+<g clip-path="url(#c_additional_notes)">
+<rect x="2980" y="586" width="740" height="184" fill="#EFE9F8"/>
+<rect x="2980" y="586" width="740" height="104" fill="#6B4FA3"/>
+</g>
+<rect x="2980" y="586" width="740" height="184" rx="22" fill="none" stroke="#6B4FA3" stroke-width="5"/>
+<text x="3008" y="636" font-size="40" font-weight="700" fill="#FFFFFF">additional_notes</text>
+<text x="3008" y="674" font-size="25" fill="#FFFFFF" fill-opacity="0.92">free text · optional</text>
+<text x="3042" y="726.0" font-size="28"  fill="#14213D">additional_notes</text>
+<text x="3696" y="725.0" text-anchor="end" font-size="23" fill="#5B6678">string</text>
+<g clip-path="url(#c_processing_steps)">
+<rect x="70" y="1180" width="740" height="562" fill="#E2F3F3"/>
+<rect x="70" y="1180" width="740" height="104" fill="#0E8A8A"/>
+<rect x="70" y="1338" width="740" height="54" fill="#FFFFFF" fill-opacity="0.55"/>
+<rect x="70" y="1446" width="740" height="54" fill="#FFFFFF" fill-opacity="0.55"/>
+<rect x="70" y="1554" width="740" height="54" fill="#FFFFFF" fill-opacity="0.55"/>
+<rect x="70" y="1662" width="740" height="54" fill="#FFFFFF" fill-opacity="0.55"/>
+</g>
+<rect x="70" y="1180" width="740" height="562" rx="22" fill="none" stroke="#0E8A8A" stroke-width="5"/>
+<text x="98" y="1230" font-size="40" font-weight="700" fill="#FFFFFF">processing_steps</text>
+<text x="98" y="1268" font-size="25" fill="#FFFFFF" fill-opacity="0.92">array · 0..N entries</text>
+<circle cx="102" cy="1311.0" r="8" fill="#FFFFFF" stroke="#002864" stroke-width="4"/>
+<text x="132" y="1320.0" font-size="28"  fill="#14213D">step_label</text>
+<text x="786" y="1319.0" text-anchor="end" font-size="23" fill="#5B6678">string</text>
+<text x="132" y="1374.0" font-size="28"  fill="#14213D">step_type</text>
+<text x="786" y="1373.0" text-anchor="end" font-size="23" fill="#5B6678">enum · 6 values</text>
+<circle cx="102" cy="1419.0" r="8" fill="#FFFFFF" stroke="#002864" stroke-width="4"/>
+<text x="132" y="1428.0" font-size="28"  fill="#14213D">description</text>
+<text x="786" y="1427.0" text-anchor="end" font-size="23" fill="#5B6678">string</text>
+<text x="132" y="1482.0" font-size="28"  fill="#14213D">tool_used</text>
+<text x="786" y="1481.0" text-anchor="end" font-size="23" fill="#5B6678">string</text>
+<text x="132" y="1536.0" font-size="28"  fill="#14213D">date</text>
+<text x="786" y="1535.0" text-anchor="end" font-size="23" fill="#5B6678">date</text>
+<text x="132" y="1590.0" font-size="28"  fill="#14213D">purpose</text>
+<text x="786" y="1589.0" text-anchor="end" font-size="23" fill="#5B6678">enum · 5 values</text>
+<text x="132" y="1644.0" font-size="28"  fill="#14213D">input_datasets</text>
+<text x="786" y="1643.0" text-anchor="end" font-size="23" fill="#5B6678">string[]</text>
+<text x="132" y="1698.0" font-size="28"  fill="#14213D">output_datasets</text>
+<text x="786" y="1697.0" text-anchor="end" font-size="23" fill="#5B6678">string[]</text>
+<g clip-path="url(#c_source_datasets)">
+<rect x="1040" y="1180" width="740" height="400" fill="#E2F3F3"/>
+<rect x="1040" y="1180" width="740" height="104" fill="#0E8A8A"/>
+<rect x="1040" y="1338" width="740" height="54" fill="#FFFFFF" fill-opacity="0.55"/>
+<rect x="1040" y="1446" width="740" height="54" fill="#FFFFFF" fill-opacity="0.55"/>
+</g>
+<rect x="1040" y="1180" width="740" height="400" rx="22" fill="none" stroke="#0E8A8A" stroke-width="5"/>
+<text x="1068" y="1230" font-size="40" font-weight="700" fill="#FFFFFF">source_datasets</text>
+<text x="1068" y="1268" font-size="25" fill="#FFFFFF" fill-opacity="0.92">array · 0..N entries</text>
+<circle cx="1072" cy="1311.0" r="8" fill="#FFFFFF" stroke="#002864" stroke-width="4"/>
+<text x="1102" y="1320.0" font-size="28"  fill="#14213D">source_name</text>
+<text x="1756" y="1319.0" text-anchor="end" font-size="23" fill="#5B6678">string</text>
+<circle cx="1072" cy="1365.0" r="8" fill="#FFFFFF" stroke="#002864" stroke-width="4"/>
+<text x="1102" y="1374.0" font-size="28"  fill="#14213D">source_identifier</text>
+<text x="1756" y="1373.0" text-anchor="end" font-size="23" fill="#5B6678">string</text>
+<text x="1102" y="1428.0" font-size="28"  fill="#14213D">reuse_extent</text>
+<text x="1756" y="1427.0" text-anchor="end" font-size="23" fill="#5B6678">enum · 4 values</text>
+<text x="1102" y="1482.0" font-size="28"  fill="#14213D">relationship_to_source</text>
+<text x="1756" y="1481.0" text-anchor="end" font-size="23" fill="#5B6678">enum · 5 values</text>
+<text x="1102" y="1536.0" font-size="28"  fill="#14213D">notes</text>
+<text x="1756" y="1535.0" text-anchor="end" font-size="23" fill="#5B6678">string</text>
+<g clip-path="url(#c_overlap_assessment)">
+<rect x="2010" y="1180" width="740" height="346" fill="#FFF0DC"/>
+<rect x="2010" y="1180" width="740" height="104" fill="#D26A00"/>
+<rect x="2010" y="1338" width="740" height="54" fill="#FFFFFF" fill-opacity="0.55"/>
+<rect x="2010" y="1446" width="740" height="54" fill="#FFFFFF" fill-opacity="0.55"/>
+</g>
+<rect x="2010" y="1180" width="740" height="346" rx="22" fill="none" stroke="#D26A00" stroke-width="5"/>
+<text x="2038" y="1230" font-size="40" font-weight="700" fill="#FFFFFF">overlap_assessment</text>
+<text x="2038" y="1268" font-size="25" fill="#FFFFFF" fill-opacity="0.92">array · 0..N entries</text>
+<circle cx="2042" cy="1311.0" r="9" fill="#002864"/>
+<text x="2072" y="1320.0" font-size="28" font-weight="700" fill="#14213D">between_datasets</text>
+<text x="2726" y="1319.0" text-anchor="end" font-size="23" fill="#5B6678">string[] (min 2)</text>
+<text x="2072" y="1374.0" font-size="28"  fill="#14213D">overlap_level</text>
+<text x="2726" y="1373.0" text-anchor="end" font-size="23" fill="#5B6678">enum · 4 values</text>
+<circle cx="2042" cy="1419.0" r="9" fill="#002864"/>
+<text x="2072" y="1428.0" font-size="28" font-weight="700" fill="#14213D">overlap_result</text>
+<text x="2726" y="1427.0" text-anchor="end" font-size="23" fill="#5B6678">enum · 4 values</text>
+<text x="2072" y="1482.0" font-size="28"  fill="#14213D">method</text>
+<text x="2726" y="1481.0" text-anchor="end" font-size="23" fill="#5B6678">string</text>
+<g clip-path="url(#c_duplicate_handling)">
+<rect x="2980" y="1180" width="740" height="346" fill="#FFF0DC"/>
+<rect x="2980" y="1180" width="740" height="104" fill="#D26A00"/>
+<rect x="2980" y="1338" width="740" height="54" fill="#FFFFFF" fill-opacity="0.55"/>
+<rect x="2980" y="1446" width="740" height="54" fill="#FFFFFF" fill-opacity="0.55"/>
+</g>
+<rect x="2980" y="1180" width="740" height="346" rx="22" fill="none" stroke="#D26A00" stroke-width="5"/>
+<text x="3008" y="1230" font-size="40" font-weight="700" fill="#FFFFFF">duplicate_handling</text>
+<text x="3008" y="1268" font-size="25" fill="#FFFFFF" fill-opacity="0.92">object · 1 per profile</text>
+<rect x="3488" y="1204" width="206" height="46" rx="23" fill="#FFD228"/>
+<text x="3591" y="1236" text-anchor="middle" font-size="25" font-weight="700" fill="#002864">REQUIRED</text>
+<circle cx="3012" cy="1311.0" r="9" fill="#002864"/>
+<text x="3042" y="1320.0" font-size="28" font-weight="700" fill="#14213D">duplicates_removed</text>
+<text x="3696" y="1319.0" text-anchor="end" font-size="23" fill="#5B6678">enum: yes | no | unknown</text>
+<path d="M3004 1351.0 v14 h14" fill="none" stroke="#5B6678" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="3042" y="1374.0" font-size="28"  fill="#14213D">duplicate_check_level</text>
+<text x="3696" y="1373.0" text-anchor="end" font-size="23" fill="#5B6678">enum · 4 values</text>
+<path d="M3004 1405.0 v14 h14" fill="none" stroke="#5B6678" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="3042" y="1428.0" font-size="28"  fill="#14213D">duplicate_method</text>
+<text x="3696" y="1427.0" text-anchor="end" font-size="23" fill="#5B6678">string</text>
+<path d="M3004 1459.0 v14 h14" fill="none" stroke="#5B6678" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="3042" y="1482.0" font-size="28"  fill="#14213D">duplicate_method_reference</text>
+<text x="3696" y="1481.0" text-anchor="end" font-size="23" fill="#5B6678">string</text>
+<line x1="810" y1="314.0" x2="1040" y2="314.0" stroke="#002864" stroke-width="6"/>
+<circle cx="810" cy="314.0" r="12" fill="#FFFFFF" stroke="#002864" stroke-width="6"/>
+<circle cx="1040" cy="314.0" r="12" fill="#FFFFFF" stroke="#002864" stroke-width="6"/>
+<circle cx="925.0" cy="314.0" r="26" fill="#002864" stroke="#FFFFFF" stroke-width="5"/>
+<text x="925.0" y="324.0" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">A</text>
+<path d="M810 1635.0 L895.0 1635.0 L895.0 1365.0 L1040 1365.0" fill="none" stroke="#002864" stroke-width="5" stroke-dasharray="18 12" marker-end="url(#arr)"/>
+<path d="M810 1689.0 L955.0 1689.0 L955.0 1365.0 L1040 1365.0" fill="none" stroke="#002864" stroke-width="5" stroke-dasharray="18 12" marker-end="url(#arr)"/>
+<circle cx="925.0" cy="1540.0" r="26" fill="#002864" stroke="#FFFFFF" stroke-width="5"/>
+<text x="925.0" y="1550.0" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">B</text>
+<path d="M2010 1311.0 L1895.0 1311.0 L1895.0 1365.0 L1780 1365.0" fill="none" stroke="#002864" stroke-width="5" stroke-dasharray="18 12" marker-end="url(#arr)"/>
+<circle cx="1895.0" cy="1378.0" r="26" fill="#002864" stroke="#FFFFFF" stroke-width="5"/>
+<text x="1895.0" y="1388.0" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">C</text>
+<path d="M2750 1365.0 L2865.0 1365.0 L2865.0 1365.0 L2980 1365.0" fill="none" stroke="#D26A00" stroke-width="5" stroke-dasharray="4 10" stroke-linecap="round"/>
+<circle cx="2865.0" cy="1395.0" r="26" fill="#002864" stroke="#FFFFFF" stroke-width="5"/>
+<text x="2865.0" y="1405.0" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">D</text>
+<path d="M70 501.0 L34 501.0 L34 1314 L70 1314" fill="none" stroke="#002864" stroke-width="5" stroke-dasharray="18 12"/>
+<circle cx="34" cy="907.5" r="26" fill="#002864" stroke="#FFFFFF" stroke-width="5"/>
+<text x="34" y="917.5" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">E</text>
+<path d="M810 555.0 L1005 555.0 L1005 1232.0 L1040 1232.0" fill="none" stroke="#E0A800" stroke-width="7" stroke-dasharray="3 12" stroke-linecap="round" marker-end="url(#arrG)"/>
+<circle cx="1005" cy="707.5" r="26" fill="#002864" stroke="#FFFFFF" stroke-width="5"/>
+<text x="1005" y="717.5" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">F</text>
+<rect x="70" y="1812" width="1176.6666666666667" height="580" rx="22" fill="#F5F7FA" stroke="#C9D2E0" stroke-width="3"/>
+<text x="100" y="1864" font-size="32" font-weight="700" fill="#002864">How to read it</text>
+<circle cx="110" cy="1911" r="9" fill="#002864"/><text x="140" y="1920" font-size="27" fill="#14213D">required field</text>
+<circle cx="110" cy="1957" r="8" fill="#FFFFFF" stroke="#002864" stroke-width="4"/><text x="140" y="1966" font-size="27" fill="#14213D">needed together: at least one of the ringed fields</text>
+<path d="M102 1988 v14 h14" fill="none" stroke="#5B6678" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="140" y="2012" font-size="27" fill="#14213D">only shown when an earlier answer applies (x-visible-if)</text>
+<line x1="98" y1="2049" x2="132" y2="2049" stroke="#002864" stroke-width="6"/><text x="140" y="2058" font-size="27" fill="#14213D">contains: part of the profile</text>
+<line x1="98" y1="2095" x2="132" y2="2095" stroke="#002864" stroke-width="5" stroke-dasharray="10 6"/><text x="140" y="2104" font-size="27" fill="#14213D">refers to: matched by name or identifier</text>
+<line x1="98" y1="2141" x2="132" y2="2141" stroke="#E0A800" stroke-width="7" stroke-dasharray="3 12" stroke-linecap="round"/><text x="140" y="2150" font-size="27" fill="#14213D">rule: one answer constrains another list</text>
+<rect x="100" y="2176" width="30" height="30" rx="8" fill="#1F5FBF"/><text x="142" y="2200" font-size="26" fill="#14213D">what it is</text>
+<rect x="430" y="2176" width="30" height="30" rx="8" fill="#0E8A8A"/><text x="472" y="2200" font-size="26" fill="#14213D">where it comes from</text>
+<rect x="100" y="2220" width="30" height="30" rx="8" fill="#D26A00"/><text x="142" y="2244" font-size="26" fill="#14213D">what was checked</text>
+<rect x="430" y="2220" width="30" height="30" rx="8" fill="#6B4FA3"/><text x="472" y="2244" font-size="26" fill="#14213D">who and notes</text>
+<rect x="1306.6666666666667" y="1812" width="1176.6666666666667" height="580" rx="22" fill="#F5F7FA" stroke="#C9D2E0" stroke-width="3"/>
+<text x="1336.6666666666667" y="1864" font-size="32" font-weight="700" fill="#002864">Relationships</text>
+<circle cx="1352.6666666666667" cy="1904" r="20" fill="#002864"/><text x="1352.6666666666667" y="1914" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">A</text>
+<text x="1390.6666666666667" y="1912" font-size="25" fill="#14213D">composition: modality, body region and item counts are repeatable</text>
+<text x="1390.6666666666667" y="1945" font-size="25" fill="#14213D">entries of basic_information.</text>
+<circle cx="1352.6666666666667" cy="1982" r="20" fill="#002864"/><text x="1352.6666666666667" y="1992" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">B</text>
+<text x="1390.6666666666667" y="1990" font-size="25" fill="#14213D">processing_steps input/output lists name datasets listed in</text>
+<text x="1390.6666666666667" y="2023" font-size="25" fill="#14213D">source_datasets.</text>
+<circle cx="1352.6666666666667" cy="2060" r="20" fill="#002864"/><text x="1352.6666666666667" y="2070" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">C</text>
+<text x="1390.6666666666667" y="2068" font-size="25" fill="#14213D">overlap_assessment lists the datasets that overlap (two or more),</text>
+<text x="1390.6666666666667" y="2101" font-size="25" fill="#14213D">by name or identifier as in source_datasets.</text>
+<circle cx="1352.6666666666667" cy="2138" r="20" fill="#002864"/><text x="1352.6666666666667" y="2148" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">D</text>
+<text x="1390.6666666666667" y="2146" font-size="25" fill="#14213D">overlap_level and duplicate_check_level use the same scale:</text>
+<text x="1390.6666666666667" y="2179" font-size="25" fill="#14213D">subject, study, series, image.</text>
+<circle cx="1352.6666666666667" cy="2216" r="20" fill="#002864"/><text x="1352.6666666666667" y="2226" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">E</text>
+<text x="1390.6666666666667" y="2224" font-size="25" fill="#14213D">this dataset&#x27;s identifier is the key for &#x27;this dataset&#x27; in step</text>
+<text x="1390.6666666666667" y="2257" font-size="25" fill="#14213D">outputs and overlaps.</text>
+<circle cx="1352.6666666666667" cy="2294" r="20" fill="#002864"/><text x="1352.6666666666667" y="2304" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">F</text>
+<text x="1390.6666666666667" y="2302" font-size="25" fill="#14213D">reuse_status says whether other datasets were reused: &#x27;reused&#x27;</text>
+<text x="1390.6666666666667" y="2335" font-size="25" fill="#14213D">needs source_datasets, &#x27;none&#x27; means it stays empty.</text>
+<rect x="2543.3333333333335" y="1812" width="1176.6666666666667" height="580" rx="22" fill="#F5F7FA" stroke="#C9D2E0" stroke-width="3"/>
+<text x="2573.3333333333335" y="1864" font-size="32" font-weight="700" fill="#002864">Controlled vocabularies (fixed lists, with RadLex and DICOM crosswalk)</text>
+<rect x="2573.3333333333335" y="1890" width="1116.6666666666667" height="44" rx="22" fill="#FFFFFF" stroke="#C9D2E0" stroke-width="3"/>
+<text x="2599.3333333333335" y="1922" font-size="26" fill="#14213D">license</text>
+<text x="3664.0" y="1922" text-anchor="end" font-size="26" font-weight="700" fill="#002864">12 values</text>
+<rect x="2573.3333333333335" y="1948" width="1116.6666666666667" height="44" rx="22" fill="#FFFFFF" stroke="#C9D2E0" stroke-width="3"/>
+<text x="2599.3333333333335" y="1980" font-size="26" fill="#14213D">modality</text>
+<text x="3664.0" y="1980" text-anchor="end" font-size="26" font-weight="700" fill="#002864">11 values</text>
+<rect x="2573.3333333333335" y="2006" width="1116.6666666666667" height="44" rx="22" fill="#FFFFFF" stroke="#C9D2E0" stroke-width="3"/>
+<text x="2599.3333333333335" y="2038" font-size="26" fill="#14213D">body_region</text>
+<text x="3664.0" y="2038" text-anchor="end" font-size="26" font-weight="700" fill="#002864">23 values</text>
+<rect x="2573.3333333333335" y="2064" width="1116.6666666666667" height="44" rx="22" fill="#FFFFFF" stroke="#C9D2E0" stroke-width="3"/>
+<text x="2599.3333333333335" y="2096" font-size="26" fill="#14213D">contributor_type (DataCite)</text>
+<text x="3664.0" y="2096" text-anchor="end" font-size="26" font-weight="700" fill="#002864">22 values</text>
+<text x="2573.3333333333335" y="2158" font-size="23" fill="#5B6678">Also fixed lists: reuse_extent, relationship_to_source,</text>
+<text x="2573.3333333333335" y="2188" font-size="23" fill="#5B6678">step_type, purpose, overlap_result, name_identifier_scheme.</text>
+</svg>

@@ -1,0 +1,30 @@
+[project]
+name = "mic-dct"
+version = "1.0.0"
+description = "Tools for Medical Image Computing Dataset Collections (MIC-DCT): find duplicate images between 3D medical image datasets."
+readme = "README.md"
+license = "Apache-2.0"
+# The hash depends on the exact package versions: these are the ones the website's hashes are made with.
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy==2.2.2",
+    "scipy==1.17.1",
+    "SimpleITK==2.5.3",
+    "scikit-image==0.25.0",
+    "nibabel==5.3.2",
+    "faiss-cpu>=1.9",
+    # Reads DICOM folders that hold several images (several stacks, extra slices) as separate images. It exists for
+    # Windows (x86-64), macOS and Linux (x86-64, glibc 2.35 or newer); elsewhere DICOM is read with SimpleITK.
+    "mitk-python==2026.6; sys_platform == 'darwin' or (sys_platform == 'win32' and platform_machine == 'AMD64') or (sys_platform == 'linux' and platform_machine == 'x86_64')",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+# The tools are scripts in their folders (e.g., duplicate_check/): pip installs only the dependencies.
+[tool.setuptools]
+packages = []
+
+[tool.uv]
+package = false

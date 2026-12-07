@@ -1,0 +1,55 @@
+# Keeps map/, a git subtree of the MAP repository, up to date.
+# Runs only from a pipeline schedule (or "Run pipeline") with MAP_SYNC=true.
+# Without MAP_SYNC_TOKEN it only fails when map/ is behind; with it, it opens a merge request
+# into the branch the pipeline runs on.
+
+map-sync:
+  image: alpine:3.20
+  tags: [website-vm]  # the project runner on the website VM runs only jobs with this tag
+  variables:
+    GIT_DEPTH: 0  # git subtree needs the earlier squash commit
+    MAP_URL: https://codebase.helmholtz.cloud/hmc/hmc-hub-health/imaging-dataset-provenance-schema.git
+    MAP_REF: main  # a branch or a tag of the MAP repository
+  rules:
+    - if: '($CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "web") && $MAP_SYNC == "true"'
+  script:
+    - apk add --no-cache git git-subtree curl
+    - |
+      set -eu
+      # For an annotated tag, ls-remote also lists "<tag>^{}", the commit it points to; that line sorts last.
+      upstream=$(git ls-remote "$MAP_URL" "$MAP_REF" "$MAP_REF^{}" | sort -k2 | tail -n1 | cut -f1)
+      [ -n "$upstream" ] || { echo "MAP has no ref $MAP_REF"; exit 1; }
+      current=$(git log -1 --grep='^git-subtree-dir: map/*$' --format=%B | sed -n 's/^git-subtree-split: //p')
+      if [ "$current" = "$upstream" ]; then
+        echo "map/ is up to date with MAP $MAP_REF ($upstream)."
+        exit 0
+      fi
+      echo "map/ is at $current, MAP $MAP_REF is at $upstream."
+      if [ -z "${MAP_SYNC_TOKEN:-}" ]; then
+        echo "Set MAP_SYNC_TOKEN to open a merge request automatically."
+        exit 1
+      fi
+
+      short=$(echo "$upstream" | cut -c1-8)
+      branch="map-sync/$short"
+      remote="$CI_SERVER_PROTOCOL://oauth2:$MAP_SYNC_TOKEN@$CI_SERVER_HOST:$CI_SERVER_PORT/$CI_PROJECT_PATH.git"
+      if git ls-remote --exit-code --heads "$remote" "$branch" > /dev/null; then
+        echo "Branch $branch exists already: its merge request is still open."
+        exit 0
+      fi
+
+      git config user.name "MAP sync"
+      git config user.email "map-sync@noreply.$CI_SERVER_HOST"
+      git checkout -B "$branch" "$CI_COMMIT_SHA"
+      git subtree pull --prefix=map "$MAP_URL" "$MAP_REF" --squash \
+        -m "chore: update map/ to MAP $MAP_REF ($short)"
+      git push "$remote" "$branch"
+      curl --fail --silent --show-error --request POST \
+        --header "PRIVATE-TOKEN: $MAP_SYNC_TOKEN" \
+        --data-urlencode "source_branch=$branch" \
+        --data-urlencode "target_branch=$CI_COMMIT_BRANCH" \
+        --data-urlencode "title=Update map/ to MAP $MAP_REF ($short)" \
+        --data-urlencode "description=Pulled by the map-sync job. Merge with a merge commit, not squashed: git subtree needs the squash commit it added." \
+        --data-urlencode "remove_source_branch=true" \
+        "$CI_API_V4_URL/projects/$CI_PROJECT_ID/merge_requests" > /dev/null
+      echo "Opened a merge request from $branch into $CI_COMMIT_BRANCH."
