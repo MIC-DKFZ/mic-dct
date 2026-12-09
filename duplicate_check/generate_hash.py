@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright 2026 German Cancer Research Center (DKFZ) and contributors.
+# SPDX-License-Identifier: Apache-2.0
 """
 Hash generator of the MIC-DCT Duplicate Check (https://mic-dct.dkfz.de): turns 3D medical images into 4096-bit
 hashes. Upload the hash file on the website; the images stay on your computer.

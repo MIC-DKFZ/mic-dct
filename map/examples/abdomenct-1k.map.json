@@ -1,0 +1,92 @@
+{
+    "$schema": "https://mic-dct.dkfz.de/metadata_profile.json",
+    "map_version": "1.1",
+    "basic_information": {
+      "resource_type": "collection",
+      "title": "AbdomenCT-1K",
+      "identifier": "https://github.com/JunMa11/AbdomenCT-1K",
+      "reuse_status": "reused",
+      "license": "Custom / Other",
+      "license_other": "No license stated for AbdomenCT-1K as a whole. The paper names the source licenses: NIH Pancreas CC BY, KiTS CC BY-NC-SA 4.0, LiTS, MSD Pancreas and MSD Spleen CC BY-SA 4.0. None stated for the 50 Nanjing University cases. Download after filling in a data usage form.",
+      "composition": [
+        { "item_count": 1112, "item_count_unit": "image", "modality": ["CT"], "body_region": ["Abdomen"] }
+      ]
+    },
+    "source_datasets": [
+      {
+        "source_name": "LiTS",
+        "source_identifier": "https://competitions.codalab.org/competitions/17094",
+        "reuse_extent": "full",
+        "relationship_to_source": "is_aggregation_of",
+        "notes": "201 cases (131 training + 70 test). Liver labels kept, kidney, spleen and pancreas added."
+      },
+      {
+        "source_name": "KiTS19",
+        "source_identifier": "https://github.com/neheller/kits19",
+        "reuse_extent": "full",
+        "relationship_to_source": "is_aggregation_of",
+        "notes": "300 cases (210 training + 90 test). Kidney labels kept, liver, spleen and pancreas added."
+      },
+      {
+        "source_name": "MSD Pancreas",
+        "source_identifier": "http://medicaldecathlon.com/",
+        "reuse_extent": "full",
+        "relationship_to_source": "is_aggregation_of",
+        "notes": "420 cases (281 training + 139 test). Pancreas labels kept, liver, kidney and spleen added."
+      },
+      {
+        "source_name": "MSD Spleen",
+        "source_identifier": "http://medicaldecathlon.com/",
+        "reuse_extent": "full",
+        "relationship_to_source": "is_aggregation_of",
+        "notes": "61 cases (41 training + 20 test). Spleen labels kept, liver, kidney and pancreas added."
+      },
+      {
+        "source_name": "NIH Pancreas-CT",
+        "source_identifier": "doi:10.7937/K9/TCIA.2016.tNB1kqBU",
+        "reuse_extent": "full",
+        "relationship_to_source": "is_aggregation_of",
+        "notes": "80 cases, the number of TCIA's version 2 (2020), which removed cases #25 and #70 as the same scan as case #2. Pancreas labels kept, liver, kidney and spleen added."
+      }
+    ],
+    "duplicate_handling": {
+      "duplicates_removed": "unknown"
+    },
+    "overlap_assessment": [
+      {
+        "between_datasets": ["LiTS", "KiTS19", "MSD Pancreas", "MSD Spleen", "NIH Pancreas-CT"],
+        "overlap_level": "image",
+        "overlap_result": "none",
+        "method": "Perceptual hashing with MIC-DCT (hash v2, Hamming distance up to 100) on public copies of the five sources, LiTS as MSD Liver and KiTS19 within KiTS23. No image of one source matched an image of another. Checked by the MIC-DCT team, not by the dataset creators."
+      }
+    ],
+    "processing_steps": [
+      {
+        "step_label": "Combine five datasets and new cases",
+        "step_type": "aggregation",
+        "description": "All cases of the five public datasets plus 50 new CT scans from Nanjing University (20 pancreas cancer, 20 colon cancer, 10 liver cancer patients) = 1112 scans from 12 centers.",
+        "purpose": "benchmark",
+        "input_datasets": ["LiTS", "KiTS19", "MSD Pancreas", "MSD Spleen", "NIH Pancreas-CT"],
+        "output_datasets": ["AbdomenCT-1K"]
+      },
+      {
+        "step_label": "Annotate four organs in all cases",
+        "step_type": "annotation",
+        "description": "Existing labels kept, missing organs predicted by single-organ models, refined by 15 junior annotators under two radiologists, then checked by a senior radiologist. Five-fold cross-validation U-Nets flagged cases for a second check. Two radiologists annotated the 50 Nanjing cases.",
+        "tool_used": "ITK-SNAP 3.6",
+        "purpose": "benchmark",
+        "input_datasets": ["AbdomenCT-1K"],
+        "output_datasets": ["AbdomenCT-1K"]
+      }
+    ],
+    "contributors": [
+      {
+        "contributor_name": "AbdomenCT-1K authors (Ma et al., IEEE TPAMI 2022)",
+        "name_type": "Organizational",
+        "name_identifier": "https://doi.org/10.1109/TPAMI.2021.3100536",
+        "name_identifier_scheme": "URL",
+        "contributor_type": "Producer"
+      }
+    ],
+    "additional_notes": "Example profile compiled by the MAP maintainers from the paper (arXiv:2010.14808, Sections 3.1 and 3.2) and the GitHub README, not provided by the dataset creators. The paper does not state whether duplicates were checked. MIC-DCT holds 996 of the 1112 images and found 989 of them in the five sources (LiTS 191, KiTS19 239, MSD Pancreas 419, MSD Spleen 61, NIH Pancreas-CT 79)."
+  }

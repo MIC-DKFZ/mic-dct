@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright 2026 German Cancer Research Center (DKFZ) and contributors.
+# SPDX-License-Identifier: Apache-2.0
 """
 Find duplicate images between datasets: every pair of hashes within a Hamming distance, by an exact search
 with FAISS (no approximation, so no pair is missed).

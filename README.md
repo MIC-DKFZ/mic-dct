@@ -11,6 +11,8 @@
 [![Website](https://img.shields.io/badge/website-mic--dct.dkfz.de-006BB4)](https://mic-dct.dkfz.de)&#160;
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](#license)
 
+<sub>Copyright German Cancer Research Center (DKFZ) and contributors. Please make sure that your usage of this code is in compliance with its [license](LICENSE).</sub>
+
 Public medical imaging datasets are often built from each other. The same scans show up in several of them, and
 can end up in both your training and your test data without anyone noticing. [MIC-DCT](https://mic-dct.dkfz.de)
 shows where public datasets overlap. This repository holds its two tools: the **Duplicate Check** finds duplicates
@@ -80,7 +82,7 @@ Questions, ideas and fixes are welcome there.
 The Duplicate Check, the dataset collection behind the website, what we found in it, and MAP are
 described in our paper
 [Dataset Collections: Challenges of Large-Scale Data Aggregation in 3D Medical Image Datasets](https://arxiv.org/abs/2611.10144)
-(NeurIPS 2026, Track on Evaluations and Datasets). If you use this code, please cite it:
+(NeurIPS 2026, Track on Evaluations and Datasets). If you use this code, please cite this paper:
 
 ```bibtex
 @misc{kirchhoff2026datasetcollectionschallengeslargescale,
