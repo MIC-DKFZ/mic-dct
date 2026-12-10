@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright 2026 German Cancer Research Center (DKFZ) and contributors.
+// SPDX-License-Identifier: Apache-2.0
+
 import { onBeforeUnmount, onMounted, ref } from "vue";
 
 // Drag and drop of one file onto an upload area (Duplicate Check: hash file, Metadata Profile: saved

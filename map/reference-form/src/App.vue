@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: Copyright 2026 German Cancer Research Center (DKFZ) and contributors. -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
 <script setup>
 import { computed, nextTick, onMounted, ref } from "vue";
 import SchemaField from "./components/SchemaField.vue";

@@ -1,8 +1,8 @@
-<img src="hmc-logo.png" alt="Helmholtz Metadata Collaboration" width="320">
+<img src="docs/hmc-logo.png" alt="Helmholtz Metadata Collaboration" width="320">
 
 #  MAP (Metadata for Aggregation and Provenance)
 
-> A short, self-reported JSON profile that makes a dataset's reuse, overlaps, and duplicate handling explicit and comparable across medical imaging repositories — filled in by the people who created or curated the data, not detected automatically.
+A short, self-reported JSON profile that makes a dataset's reuse, overlaps, and duplicate handling explicit and comparable across medical imaging repositories — filled in by the people who created or curated the data, not detected automatically.
 
 ---
 
@@ -31,17 +31,6 @@ Workflow: fill in what you know, export the JSON, and publish it alongside your 
 </p>
 
 One profile describes one dataset or collection release. Blue sections say what it is, teal where it comes from, orange what was checked, and purple who made it. Only `title`, `reuse_status` and `duplicates_removed` are required. Click the image for the full-size vector version.
-
----
-
-## Why this matters
-
-- Multi-path reuse: FLARE23 and DAP-Atlas both include AutoPET — train on one and evaluate on the other, and independence quietly breaks.
-- Multi-hop reuse: AbdomenCT1k aggregates LiTS and KiTS19; LiTS also sits inside CT-ORG. Both are later folded into AbdomenAtlas1.1.
-- Across one 565k-image collection, perceptual hashing alone finds a lower bound of 118k duplicate pairs spanning 136 of 253 datasets.
-- This isn't anyone's documentation failing — no single dataset can see how it gets reused downstream; it only becomes visible once someone traces the whole collection.
-
-The goal is not to describe images. The goal is to describe **datasets and collections** as traceable research objects.
 
 ---
 

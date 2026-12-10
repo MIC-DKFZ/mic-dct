@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright 2026 German Cancer Research Center (DKFZ) and contributors.
+// SPDX-License-Identifier: Apache-2.0
+
 // Fields with "x-visible-if" in the MAP schema are shown, required and written to the profile only
 // when a field next to them has a certain value, e.g. the custom license text only for "Custom / Other":
 //   "x-visible-if": {"field": "license", "equals": "Custom / Other"}
